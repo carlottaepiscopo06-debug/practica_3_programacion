@@ -1,6 +1,6 @@
 package list;
 import clases.Patients;
-import exceptions.exception;
+import exceptions.fullList;
 
 public class ListPatients {
     private Patients[] patients;
@@ -12,12 +12,12 @@ public class ListPatients {
         this.numPatients = 0;
     }
 
-    private void addPatient(Patients patient) {
+    public void addPatient(Patients patient) throws fullList {
         if (numPatients < maxPatients) {
             patients[numPatients] = patient;
             numPatients++;
-        } else {
-            throw new exception("Maximum number of patients reached.");
+        } else if (numPatients >= maxPatients) {
+            throw new fullList("full list");
         }
     }
 
