@@ -16,7 +16,9 @@ public abstract class Patients {
     }
     /**
      * Getters and Setters for the attributes of the class
-     * 
+     * @param name the name of the patient
+     * @param age the age of the patient
+     * @param allergy whether the patient has allergies
      */
     public String getName() {
         return name;

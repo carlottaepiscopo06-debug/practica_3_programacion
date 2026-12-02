@@ -9,8 +9,8 @@ public class Traumatology extends Patients {
     }
     
     @Override
-    public Others Copy() {
-        return new Others(this.name, this.age, this.allergy, this.injuryZone);
+    public Traumatology Copy() {
+        return new Traumatology(this.name, this.age, this.allergy, this.injuryZone);
     }
  }
 
