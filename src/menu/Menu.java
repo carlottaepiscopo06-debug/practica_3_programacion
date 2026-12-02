@@ -1,5 +1,4 @@
 package menu;
-import clases.Patients;
 import list.ListPatients;
 import exceptions.fullList;
 import archives.readArchive;
@@ -22,7 +21,9 @@ public class Menu {
             System.err.println("Cannot add more patients: " + e.getMessage());
         }
 
-        switch (filePath) {
+        System.out.println("Select an option: \n1. Count patients by department\n2. Get patient with maximum urgency level\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Exit");
+        int option = scanner.nextInt();
+        switch (option) {
             case 1:
                 list.getCountPatientsByDepartment("Ginecology");
                 list.getCountPatientsByDepartment("Cardiology");
@@ -53,6 +54,7 @@ public class Menu {
                 break;
         
             default:
+                System.out.print("Invalid option. Please select a valid option.");
                 break;
         }
 
@@ -60,6 +62,8 @@ public class Menu {
     double points = scanner.nextDouble(); 
     list.addPointsToAllPatients(points);
     System.out.println("Urgency level updated for all patients in waiting.");
+
+    scanner.close();
         
     }
 }
