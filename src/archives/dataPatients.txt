@@ -1,1 +1,4 @@
-GINECOLOGY; Marta; 28; true; true; false
+Ginecology; Marta; 28; true; true; false;
+Traumatology; Bianca; 32; false; leg;
+Cardiology; Sean; 78; false; 30;
+Other; Alex; 19; false; "Headache";
