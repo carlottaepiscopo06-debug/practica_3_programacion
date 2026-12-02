@@ -14,12 +14,14 @@ public abstract class Patients {
         this.allergy = allergy;
         //we declared the constructor to initialize the attributes of  a new object, this identify the current object
     }
+    
     /**
      * Getters and Setters for the attributes of the class
      * @param name the name of the patient
      * @param age the age of the patient
      * @param allergy whether the patient has allergies
      */
+
     public String getName() {
         return name;
     }// it is a getter to have acces to the name and return the value 
