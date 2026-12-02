@@ -1,1 +1,1 @@
-GINECOLOGY; Marta; 28; true; true; false;
+GINECOLOGY; Marta; 28; true; true; false

@@ -14,6 +14,14 @@ public class Ginecology extends Patients {
         this.diabetes = diabetes;
     }// costructor for the patience of that subcalss
 
+    public boolean getFirstChild() {
+        return firstChild;
+    }
+
+    public boolean getDiabetes() {
+        return diabetes;
+    }
+
     @Override 
     public Double calculateUrgencyLevel() {
         super.UrgencyLevel = super.calculateUrgencyLevel();

@@ -9,6 +9,10 @@ public class Cardiology extends Patients {
         this.minutesSinceSymptoms = minutesSinceSymptoms;
     }
 
+    public Double getMinutesSinceSymptoms() {
+        return minutesSinceSymptoms;
+    }
+
     @Override 
     public Double calculateUrgencyLevel() {
         Double UrgencyLevel = super.calculateUrgencyLevel() + (minutesSinceSymptoms / 5.0) * 0.1;

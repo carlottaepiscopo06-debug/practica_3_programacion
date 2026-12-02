@@ -14,7 +14,7 @@ public abstract class Patients {
         this.allergy = allergy;
         //we declared the constructor to initialize the attributes of  a new object, this identify the current object
     }
-    
+
     /**
      * Getters and Setters for the attributes of the class
      * @param name the name of the patient
@@ -50,6 +50,11 @@ public abstract class Patients {
         UrgencyLevel = age / 20.0;
         return UrgencyLevel;
     }// it is a method to calculate the urgency level of the patient, it is calculated from the age of the patient, and return the value of the urgency level
+
+    public Double AddPoints(Double points) {
+        UrgencyLevel += points;
+        return UrgencyLevel;
+    }// it is a method to add points to the urgency level, it is used in the subclases to modify the urgency level, and return the value of the urgency level
 
     public Double getUrgencyLevel() {
         return UrgencyLevel;
