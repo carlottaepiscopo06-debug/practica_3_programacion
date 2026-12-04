@@ -21,7 +21,7 @@ public class Menu {
             System.err.println("Cannot add more patients: " + e.getMessage());
         }
 
-        System.out.println("Select an option: \n1. Count patients by department\n2. Get patient with maximum urgency level\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Exit");
+        System.out.println("Select an option: \n1. Count patients by department\n2. Show the most urgent patient\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Exit");
         int option = scanner.nextInt();
         switch (option) {
             case 1:
