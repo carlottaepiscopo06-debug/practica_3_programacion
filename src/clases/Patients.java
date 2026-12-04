@@ -58,11 +58,11 @@ public abstract class Patients {
 
     public Double getUrgencyLevel() {
         return UrgencyLevel;
-    }
+    }// it is a getter to have acces to the urgency level and return the value
 
     public void setUrgencyLevel(Double UrgencyLevel) {
         this.UrgencyLevel = UrgencyLevel;
-    }
+    }// it is a setter to set or modify the value of the urgency level
 
     public abstract Patients Copy();
    

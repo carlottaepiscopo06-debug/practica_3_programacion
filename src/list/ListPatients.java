@@ -5,14 +5,14 @@ import clases.Cardiology;
 import exceptions.fullList;
 
 public class ListPatients {
-    private Patients[] patients;
-    private int numPatients;
-    private static final int maxPatients = 30;
+    private Patients[] patients;// array of patients
+    private int numPatients;// number of patients in the list
+    private static final int maxPatients = 30;// maximum number of patients in the list
 
     public ListPatients() {
         this.patients = new Patients[maxPatients];
         this.numPatients = 0;
-    }
+    }// constructor of the class that initializes the array of patients and the number of patients to 0
 
     public void addPatient(Patients patient) throws fullList {
         if (numPatients < maxPatients) {
@@ -21,7 +21,7 @@ public class ListPatients {
         } else if (numPatients >= maxPatients) {
             throw new fullList("full list");
         }
-    }
+    }// method to add a patient to the list, if the list is full, it throws an exception
 
      
     public void addPointsToAllPatients(Double Points) {
@@ -29,7 +29,7 @@ public class ListPatients {
         for (int i = 0; i < numPatients; i++) {
             patients[i].setUrgencyLevel(patients[i].calculateUrgencyLevel() + Points);
         }
-    }
+    }// method to add points to the urgency level of all patients in the list
 
 
     public int getCountPatientsByDepartment(String department) {
@@ -46,10 +46,10 @@ public class ListPatients {
                 count++;
             } else if (patients[i].getClass().getSimpleName().equals(department) && department.equalsIgnoreCase("Others")) {
                 count++;
-            }
+            }//method to iterate through the list of patients and count how many patients belong to a specific department
         }
         return count;
-    }
+    }//
 
 
      public Patients getMaxUrgencyLevelPatient() {
@@ -63,7 +63,7 @@ public class ListPatients {
             }
         }
         return maxUrgencyPatient.Copy();
-    }
+    }// method to confront the urgency level of all patients and return the patient with the highest urgency level, if there are no patients in the list, it returns null
 
     public int getPatientsWithAllergy() {
         int count = 0;
@@ -73,7 +73,7 @@ public class ListPatients {
             }
         }
         return count;
-    }
+    }//method to get the number of patients with allergy 
 
     public int getWomenWithDiabetes() {
         int count = 0;
@@ -86,7 +86,7 @@ public class ListPatients {
             }
         }
         return count;
-    }
+    }// method to get the number of women with diabetes
 
     public Double getPatientsWithMoreThanXMinutesSinceSymptoms(Double minutes) {
         int count = 0;
@@ -99,14 +99,14 @@ public class ListPatients {
             }
         }
         return (double) count;
-    }
+    }// method to get the number of patients with more than X minutes since symptoms
 
     public void addPointsToAllPatients(double points) {
     for (int i = 0; i < numPatients; i++) {
         if (patients[i] != null) {
             patients[i].AddPoints(points);
         }
-    }
+    }// method to add points to the urgency level of all patients in the list, it iterates through the list and adds the points to each patient
 
 
 }

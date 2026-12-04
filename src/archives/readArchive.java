@@ -21,20 +21,20 @@ public class readArchive {
      */
     
     public String[] readArchive(String filePath) throws IOException, fullList {
-    Scanner f = new Scanner(new File(filePath));
-    String data = "";
+    Scanner f = new Scanner(new File(filePath));// create a scanner to read the file
+    String data = "";//empty string to store the data read from the file
 
     while (f.hasNextLine()) {
         data = f.nextLine();
-        String[] parts = data.split(";");
+        String[] parts = data.split(";");// check if there are line to read, read the next one ,split the line by the semicolon and store it in an array
 }
-f.close();
+f.close();//closa the scanner 
 }
 
     public ListPatients outputArchive(String[] readArchive) throws IOException{
-        ListPatients list = new ListPatients();
-         String data = "";
-         String[] parts = data.split(";");
+        ListPatients list = new ListPatients();// create a new ListPatients object to store the patients read from the file
+         String data = "";//empty string to store the data read from the file
+         String[] parts = data.split(";");// split the line by the semicolon and store it in an array
 
         if (parts.length < 4) {
             throw new IOException("Invalid data format in the file.");
@@ -42,7 +42,7 @@ f.close();
         String Department = parts[0];
         String name = parts[1];
         int age = Integer.parseInt(parts[2]);
-        Boolean allergy = Boolean.parseBoolean(parts[3]);
+        Boolean allergy = Boolean.parseBoolean(parts[3]);//check the minimum number of parts in the array, if it is less than 4, throw an exception, if it is equal to 4, read the data and create a patient object 
         
         if (Department.equalsIgnoreCase("Ginecology")) {
             Boolean firstChild = Boolean.parseBoolean(parts[4]);
@@ -63,11 +63,11 @@ f.close();
         else if (Department.equalsIgnoreCase("Others")) {
             String Symptoms = parts[4];
             Others otherPatient = new Others(name, age, allergy, Symptoms);
-            list.addPatient(otherPatient);
+            list.addPatient(otherPatient);// check the department of the patient and create the corresponding patient object, then add it to the list
         } 
         else {
             throw new IOException("Invalid patient type in the file.");
-        }    
+        }    // if the department is not recognized, throw an exception
 }
 }
 }

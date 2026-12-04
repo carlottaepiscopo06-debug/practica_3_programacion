@@ -38,5 +38,5 @@ public class Ginecology extends Patients {
 @Override 
 public Ginecology Copy() {
     return new Ginecology(this.name, this.age, this.allergy, this.firstChild, this.diabetes);
-}
+}// it override the method of the mother class to create a copy of the object
 }
