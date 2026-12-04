@@ -32,7 +32,7 @@ public class Menu {
                 break;
             
             case 2:
-                list.getMaxUrgencyLevelPatient();
+                System.out.println(list.getMaxUrgencyLevelPatient());
                 break;
 
             case 3:

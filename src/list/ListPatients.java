@@ -23,39 +23,46 @@ public class ListPatients {
         }
     }
 
-    public void addPointsToUrgencyLevel(Double Points) {
+     
+    public void addPointsToAllPatients(Double Points) {
+        Double UrgencyLevel = getUrgencyLevel();
         for (int i = 0; i < numPatients; i++) {
             patients[i].setUrgencyLevel(patients[i].calculateUrgencyLevel() + Points);
         }
     }
 
+
     public int getCountPatientsByDepartment(String department) {
         int count = 0;
+        if (department == null) {
+        return 0;
+    }
         for (int i = 0; i < numPatients; i++) {
-            if (patients[i].getClass().getSimpleName().equals(department) && department.equals("Ginecology")) {
+            if (patients[i].getClass().getSimpleName().equals(department) && department.equalsIgnoreCase("Ginecology")) {
                 count++;
-            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equals("Traumatology")) {
+            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equalsIgnoreCase("Traumatology")) {
                 count++;
-            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equals("Cardiology")) {
+            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equalsIgnoreCase("Cardiology")) {
                 count++;
-            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equals("Others")) {
+            } else if (patients[i].getClass().getSimpleName().equals(department) && department.equalsIgnoreCase("Others")) {
                 count++;
             }
         }
         return count;
     }
 
-     public String getMaxUrgencyLevelPatient() {
+
+     public Patients getMaxUrgencyLevelPatient() {
         if (numPatients == 0) {
-            return "No patients in the list.";
-        } 
+            return null;
+        }
         Patients maxUrgencyPatient = patients[0];
         for (int i = 1; i < numPatients; i++) {
             if (patients[i].calculateUrgencyLevel() > maxUrgencyPatient.calculateUrgencyLevel()) {
                 maxUrgencyPatient = patients[i];
             }
         }
-        return "Patient with maximum urgency level: " + maxUrgencyPatient.getName() + ", Urgency Level: " + maxUrgencyPatient.calculateUrgencyLevel();
+        return maxUrgencyPatient.Copy();
     }
 
     public int getPatientsWithAllergy() {
@@ -100,7 +107,7 @@ public class ListPatients {
             patients[i].AddPoints(points);
         }
     }
+
+
 }
-
-
 }

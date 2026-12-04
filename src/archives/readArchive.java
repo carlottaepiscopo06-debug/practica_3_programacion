@@ -20,13 +20,21 @@ public class readArchive {
      * @throws fullList If the list of patients is full and cannot accommodate more patients.
      */
     
-    public void readArchive(String filePath, ListPatients list) throws IOException, fullList {
+    public String[] readArchive(String filePath) throws IOException, fullList {
     Scanner f = new Scanner(new File(filePath));
     String data = "";
 
     while (f.hasNextLine()) {
         data = f.nextLine();
         String[] parts = data.split(";");
+}
+f.close();
+}
+
+    public ListPatients outputArchive(String[] readArchive) throws IOException{
+        ListPatients list = new ListPatients();
+         String data = "";
+         String[] parts = data.split(";");
 
         if (parts.length < 4) {
             throw new IOException("Invalid data format in the file.");
@@ -59,10 +67,7 @@ public class readArchive {
         } 
         else {
             throw new IOException("Invalid patient type in the file.");
-        }
-    
-        f.close();
-}
+        }    
 }
 }
 }

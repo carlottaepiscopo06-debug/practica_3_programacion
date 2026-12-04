@@ -1,4 +1,4 @@
-Ginecology; Marta; 28; true; true; false;
+GINECOLOGY; Marta; 28; true; true; false;
 CARDIOLOGY; Luca; 64; false; 135;
 TRAUMATOLOGY; Giulia; 19; false; "left arm";
 OTHERS; Marco; 45; true; "sick";
@@ -28,6 +28,6 @@ TRAUMATOLOGY; Sara; 33; false; back;
 OTHERS; Nicola; 40; true; "Leg cramp";
 GINECOLOGY; Camilla; 39; false; true; true;
 TRAUMATOLOGY; Enrico; 61; false; pelvis;
-Cardiology; Sean; 96; true; 57;                   // testing the exception
+CARDIOLOGY; Sean; 96; true; 57;                   // testing the exception
 TRAUMATOLOGY; Aleix; 32; false; "finger";         // testing the exception
-Other; Mario; 48; false; "Red rash on the neck";  // testing the exception 
+OTHERS; Mario; 48; false; "Red rash on the neck";  // testing the exception 
