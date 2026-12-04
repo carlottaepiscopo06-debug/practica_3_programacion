@@ -36,23 +36,23 @@ public class readArchive {
         int age = Integer.parseInt(parts[2]);
         Boolean allergy = Boolean.parseBoolean(parts[3]);
         
-        if (Department.equals("Ginecology")) {
+        if (Department.equalsIgnoreCase("Ginecology")) {
             Boolean firstChild = Boolean.parseBoolean(parts[4]);
             Boolean diabetes = Boolean.parseBoolean(parts[5]);
             Ginecology ginecologyPatient = new Ginecology(name, age, allergy, firstChild, diabetes);
             list.addPatient(ginecologyPatient);
         } 
-        else if (Department.equals("Traumatology")) {
+        else if (Department.equalsIgnoreCase("Traumatology")) {
             String injuryZone = parts[4];
             Traumatology traumatologyPatient = new Traumatology(name, age, allergy, injuryZone);
             list.addPatient(traumatologyPatient);
         } 
-        else if (Department.equals("Cardiology")) {
+        else if (Department.equalsIgnoreCase("Cardiology")) {
             Double minutesSinceSymptoms = Double.parseDouble(parts[4]);
             Cardiology cardiologyPatient = new Cardiology(name, age, allergy, minutesSinceSymptoms);
             list.addPatient(cardiologyPatient);
         } 
-        else if (Department.equals("Others")) {
+        else if (Department.equalsIgnoreCase("Others")) {
             String Symptoms = parts[4];
             Others otherPatient = new Others(name, age, allergy, Symptoms);
             list.addPatient(otherPatient);
