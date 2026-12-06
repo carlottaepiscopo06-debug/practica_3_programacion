@@ -2,6 +2,7 @@ package menu;
 import list.ListPatients;
 import exceptions.fullList;
 import archives.readArchive;
+import archives.serializationArchive;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -13,7 +14,7 @@ public class Menu {
         readArchive reader = new readArchive();// create a new readArchive object to read the data from the file
         String filePath = "src/archives/dataPatients.txt";
         try {
-            reader.readArchive(filePath, list);
+            reader.readArchive(filePath);
             System.out.println("Patients loaded successfully.");
         } catch (IOException e) {
             System.err.println("Error reading the file: " + e.getMessage());
@@ -21,7 +22,7 @@ public class Menu {
             System.err.println("Cannot add more patients: " + e.getMessage());
         }// catch any exceptions that may occur while reading the file and adding patients to the list, and print an error message to the console
 
-        System.out.println("Select an option: \n1. Count patients by department\n2. Show the most urgent patient\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Exit");
+        System.out.println("Select an option: \n1. Count patients by department\n2. Show the most urgent patient\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Show the waiting room list\n7. Exit");
         int option = scanner.nextInt();//display a menu to the user and read the selected option from the input
         switch (option) {
             case 1:
@@ -50,6 +51,25 @@ public class Menu {
                 break;//display the number of patients with more than X minutes since symptoms by calling the getPatientsWithMoreThanXMinutesSinceSymptoms method and printing the result to the console
 
             case 6:
+                serializationArchive serializer = new serializationArchive();
+                String serFile = "src/archives/waitingRoom.dat";
+                try {
+                    serializer.saveList(list, serFile);
+                    System.out.println("Waiting room saved successfully.");
+                } catch (IOException e) {
+                System.out.println("Error during saving: " + e.getMessage());
+              }
+
+                try {
+                list = serializer.loadList(serFile);
+              System.out.println("Waiting room loaded successfully.");
+                } catch (IOException | ClassNotFoundException e) {
+               System.out.println("Error during loading: " + e.getMessage());
+                }
+              break;//serialize and save the waiting room list to a binary file by calling the saveList method of the SerializationArchive class, and then load the list from the binary file by calling the loadList method of the SerializationArchive class, printing appropriate messages to the console for success or error
+
+
+            case 7:
                 System.out.print("Closing the program...");
                 break;//exit the program
         

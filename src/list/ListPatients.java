@@ -5,6 +5,7 @@ import clases.Cardiology;
 import exceptions.fullList;
 
 public class ListPatients {
+    private static final long serialVersionUID = 1L;
     private Patients[] patients;// array of patients
     private int numPatients;// number of patients in the list
     private static final int maxPatients = 30;// maximum number of patients in the list
@@ -25,9 +26,9 @@ public class ListPatients {
 
      
     public void addPointsToAllPatients(Double Points) {
-        Double UrgencyLevel = getUrgencyLevel();
         for (int i = 0; i < numPatients; i++) {
-            patients[i].setUrgencyLevel(patients[i].calculateUrgencyLevel() + Points);
+            Double UrgencyLevel = patients[i].getUrgencyLevel() + Points;
+            patients[i].setUrgencyLevel(UrgencyLevel);
         }
     }// method to add points to the urgency level of all patients in the list
 
@@ -49,7 +50,7 @@ public class ListPatients {
             }//method to iterate through the list of patients and count how many patients belong to a specific department
         }
         return count;
-    }//
+    }
 
 
      public Patients getMaxUrgencyLevelPatient() {

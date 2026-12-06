@@ -2,6 +2,7 @@ package clases;
 //Represents a general patient arriving at the hospital emergency room.
 
 public abstract class Patients {
+    protected static final long serialVersionUID = 1L;
     protected String name;
     protected int age;
     protected boolean allergy;
