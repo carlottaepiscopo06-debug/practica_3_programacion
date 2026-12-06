@@ -1,33 +1,32 @@
 GINECOLOGY; Marta; 28; true; true; false;
 CARDIOLOGY; Luca; 64; false; 135;
-TRAUMATOLOGY; Giulia; 19; false; "left arm";
-OTHERS; Marco; 45; true; "sick";
+TRAUMATOLOGY; Giulia; 19; false; left arm;
+OTHERS; Marco; 45; true; sick;
 GINECOLOGY; Sofia; 34; false; false; true;
 CARDIOLOGY; Andrea; 72; true; 45;
-TRAUMATOLOGY; Matteo; 31; false; "right leg";
-OTHERS; Elena; 56; false; "Broken leg";
+TRAUMATOLOGY; Matteo; 31; false; right leg;
+OTHERS; Elena; 56; false; Hypotermia;
 GINECOLOGY; Chiara; 41; true; true; true;
 CARDIOLOGY; Paolo; 53; false; 210;
-TRAUMATOLOGY; Davide; 26; true; "head";
-OTHERS; Francesca; 67; true;                      // testing the exception
-GINECOLOGY; Alice; 23; false; false;              // testing the exception
+TRAUMATOLOGY; Davide; 26; true; head;
+GINECOLOGY; Alice; 23; false; false;              
 CARDIOLOGY; Roberto; 81; false; 30;
-TRAUMATOLOGY; Martina; 38; false; "chest";
-OTHERS; Giorgio; 50; false; "Swollen eye";
+TRAUMATOLOGY; Martina; 38; false; chest;
+OTHERS; Giorgio; 50; false; Swollen eye;
 GINECOLOGY; Valentina; 36; true; false; true;
 CARDIOLOGY; Stefano; 47; true; 90;
-TRAUMATOLOGY; Federico; 22; false; "right arm";
-OTHERS; Laura; 29; false; "Nosebleed"; 
+TRAUMATOLOGY; Federico; 22; false; right arm;
+OTHERS; Laura; 29; false; Nosebleed; 
 GINECOLOGY; Beatrice; 31; false; true; false;
 CARDIOLOGY; Claudia; 69; false; 360;
-TRAUMATOLOGY; Simone; 44; true; "left leg";
-OTHERS; Antonio; 74; false; "Eye infection";
+TRAUMATOLOGY; Simone; 44; true; left leg;
+OTHERS; Antonio; 74; false; Eye infection;
 GINECOLOGY; Elisa; 27; true; false; false;
 CARDIOLOGY; Michele; 58; false; 15;
 TRAUMATOLOGY; Sara; 33; false; back;
-OTHERS; Nicola; 40; true; "Leg cramp";
+OTHERS; Nicola; 40; true; Leg cramp;
 GINECOLOGY; Camilla; 39; false; true; true;
 TRAUMATOLOGY; Enrico; 61; false; pelvis;
-CARDIOLOGY; Sean; 96; true; 57;                   // testing the exception
-TRAUMATOLOGY; Aleix; 32; false; "finger";         // testing the exception
-OTHERS; Mario; 48; false; "Red rash on the neck";  // testing the exception 
+CARDIOLOGY; Sean; 96; true; 57;                    
+TRAUMATOLOGY; Aleix; 32; false; finger;        
+OTHERS; Mario; 48; false; rash on the neck;  

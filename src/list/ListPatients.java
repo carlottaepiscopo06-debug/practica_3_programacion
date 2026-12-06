@@ -3,8 +3,9 @@ import clases.Patients;
 import clases.Ginecology;
 import clases.Cardiology;
 import exceptions.fullList;
+import java.io.Serializable;
 
-public class ListPatients {
+public class ListPatients implements Serializable {
     private static final long serialVersionUID = 1L;
     private Patients[] patients;// array of patients
     private int numPatients;// number of patients in the list
@@ -25,12 +26,12 @@ public class ListPatients {
     }// method to add a patient to the list, if the list is full, it throws an exception
 
      
-    public void addPointsToAllPatients(Double Points) {
+    public void addPointsToAllPatients(Double points) {
         for (int i = 0; i < numPatients; i++) {
-            Double UrgencyLevel = patients[i].getUrgencyLevel() + Points;
+            Double UrgencyLevel = patients[i].getUrgencyLevel() + points;
             patients[i].setUrgencyLevel(UrgencyLevel);
-        }
-    }// method to add points to the urgency level of all patients in the list
+}
+}
 
 
     public int getCountPatientsByDepartment(String department) {
@@ -102,13 +103,5 @@ public class ListPatients {
         return (double) count;
     }// method to get the number of patients with more than X minutes since symptoms
 
-    public void addPointsToAllPatients(double points) {
-    for (int i = 0; i < numPatients; i++) {
-        if (patients[i] != null) {
-            patients[i].AddPoints(points);
-        }
-    }// method to add points to the urgency level of all patients in the list, it iterates through the list and adds the points to each patient
 
-
-}
 }

@@ -1,7 +1,9 @@
 package clases;
 //Represents a general patient arriving at the hospital emergency room.
 
-public abstract class Patients {
+import java.io.Serializable;
+
+public abstract class Patients implements Serializable {
     protected static final long serialVersionUID = 1L;
     protected String name;
     protected int age;

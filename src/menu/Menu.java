@@ -15,6 +15,8 @@ public class Menu {
         String filePath = "src/archives/dataPatients.txt";
         try {
             reader.readArchive(filePath);
+            String[] lines = reader.readArchive(filePath);
+            list = reader.outputArchive(lines);
             System.out.println("Patients loaded successfully.");
         } catch (IOException e) {
             System.err.println("Error reading the file: " + e.getMessage());
@@ -22,15 +24,9 @@ public class Menu {
             System.err.println("Cannot add more patients: " + e.getMessage());
         }// catch any exceptions that may occur while reading the file and adding patients to the list, and print an error message to the console
 
-        
+
         int option = 0;
         do {
-
-            System.out.print("How many points do you want to add to the urgency of all patients? ");
-            double points = scanner.nextDouble(); //how many points do you want to add to the urgency of all patients in waiting
-            list.addPointsToAllPatients(points);// call the addPointsToAllPatients method to add the specified points to the urgency level of all patients in the list
-            System.out.println("Urgency level updated for all patients in waiting.");// display a message to the user indicating that the urgency level has been updated for all patients in the list
-        
         System.out.println("Select an option: \n1. Count patients by department\n2. Show the most urgent patient\n3. Get patients with allergy\n4. Get women with diabetes\n5. Get patients with more than X minutes since symptoms\n6. Show the waiting room list\n7. Exit");
         option = scanner.nextInt();// read the option selected by the user
         switch (option) {
@@ -39,6 +35,7 @@ public class Menu {
                 list.getCountPatientsByDepartment("Cardiology");
                 list.getCountPatientsByDepartment("Traumatology");
                 list.getCountPatientsByDepartment("Others");
+                System.out.println("Patients counted by department:" + "\nGinecology: " + list.getCountPatientsByDepartment("Ginecology") + "\nCardiology: " + list.getCountPatientsByDepartment("Cardiology") + "\nTraumatology: " + list.getCountPatientsByDepartment("Traumatology") + "\nOthers: " + list.getCountPatientsByDepartment("Others"));
                 break;
             //display the number of patients in each department by calling the getCountPatientsByDepartment method for each department
             case 2:
@@ -47,16 +44,19 @@ public class Menu {
 
             case 3:
                 list.getPatientsWithAllergy();
+                System.out.println("Number of patients with allergy: " + list.getPatientsWithAllergy());
                 break;//get the number of patients with allergy by calling the getPatientsWithAllergy method and printing the result to the console
 
             case 4:
                 list.getWomenWithDiabetes();
+                System.out.println("Number of women with diabetes: " + list.getWomenWithDiabetes());
                 break;//get the number of women with diabetes by calling the getWomenWithDiabetes method and printing the result to the console
 
             case 5:
                 System.out.print("Enter the number of minutes: ");
                 int minutes = scanner.nextInt();
                 list.getPatientsWithMoreThanXMinutesSinceSymptoms((double) minutes);
+                System.out.println("Number of patients with more than " + minutes + " minutes since symptoms: " + list.getPatientsWithMoreThanXMinutesSinceSymptoms((double) minutes));
                 break;//display the number of patients with more than X minutes since symptoms by calling the getPatientsWithMoreThanXMinutesSinceSymptoms method and printing the result to the console
 
             case 6:
@@ -87,7 +87,13 @@ public class Menu {
                 System.out.print("Invalid option. Please select a valid option.");
                 break;//display an error message if the user selects an invalid option
         }
-        } while (option != 7);//repeat the menu until the user selects the exit option
+
+        System.out.print("How many points do you want to add to the urgency of all patients? ");
+        double points = scanner.nextDouble(); //how many points do you want to add to the urgency of all patients in waiting
+        list.addPointsToAllPatients(points);// call the addPointsToAllPatients method to add the specified points to the urgency level of all patients in the list
+        System.out.println("Urgency level updated for all patients in waiting.");// display a message to the user indicating that the urgency level has been updated for all patients in the list
+        
+    } while (option != 7);//repeat the menu until the user selects the exit option
 
     
     }
