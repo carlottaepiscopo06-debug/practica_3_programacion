@@ -60,24 +60,9 @@ public class Menu {
                 break;//display the number of patients with more than X minutes since symptoms by calling the getPatientsWithMoreThanXMinutesSinceSymptoms method and printing the result to the console
 
             case 6:
-                serializationArchive serializer = new serializationArchive();
-                String serFile = "src/archives/waitingRoom.dat";
-                try {
-                    serializer.saveList(list, serFile);
-                    System.out.println("Waiting room saved successfully.");
-                } catch (IOException e) {
-                System.out.println("Error during saving: " + e.getMessage());
-              }
-
-                try {
-                list = serializer.loadList(serFile);
-               System.out.println("Waiting room loaded successfully.");
-                } catch (IOException | ClassNotFoundException e) {
-               System.out.println("Error during loading: " + e.getMessage());
-                }
-              break;//serialize and save the waiting room list to a binary file by calling the saveList method of the SerializationArchive class, and then load the list from the binary file by calling the loadList method of the SerializationArchive class, printing appropriate messages to the console for success or error
-
-
+                System.out.println("patients list: \n" + list.toString());
+                break; 
+            
             case 7:
                 System.out.print("Closing the program...");
                 scanner.close();

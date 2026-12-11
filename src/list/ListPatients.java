@@ -103,5 +103,11 @@ public class ListPatients implements Serializable {
         return (double) count;
     }// method to get the number of patients with more than X minutes since symptoms
 
-
-}
+    public String toString() {
+        String DataPatients = "";
+        for (int i = 0; i < numPatients; i++) {
+            DataPatients += patients[i].toString() + "\n";
+        }
+        return DataPatients;
+    }
+    }
